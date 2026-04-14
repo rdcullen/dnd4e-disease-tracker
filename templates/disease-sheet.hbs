@@ -1,0 +1,210 @@
+<form class="disease-sheet" autocomplete="off">
+
+  {{!-- Header --}}
+  <header class="sheet-header">
+    <img class="disease-profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+    <div class="header-details">
+      <h1><input name="name" type="text" value="{{item.name}}" placeholder="Disease Name" /></h1>
+      <div class="header-fields">
+        <div class="form-group">
+          <label>Level</label>
+          <input type="number" name="system.level" value="{{system.level}}" min="1" max="30" />
+        </div>
+        <div class="form-group">
+          <label>Improve DC</label>
+          <input type="number" name="system.improveDC" value="{{system.improveDC}}" min="1" />
+        </div>
+        <div class="form-group">
+          <label>Maintain DC</label>
+          <input type="number" name="system.maintainDC" value="{{system.maintainDC}}" min="1" />
+        </div>
+      </div>
+      <div class="header-flavor">
+        <input type="text" name="system.flavor" value="{{system.flavor}}" placeholder="Brief flavor text…" />
+      </div>
+    </div>
+  </header>
+
+  {{!-- Tab Navigation --}}
+  <nav class="sheet-tabs" data-group="primary">
+    <a class="item" data-tab="stages">Stages &amp; Effects</a>
+    <a class="item" data-tab="description">Description</a>
+    <a class="item" data-tab="settings">Settings</a>
+  </nav>
+
+  <section class="sheet-body">
+
+    {{!-- ── STAGES TAB ─────────────────────────────────────────────────────────────── --}}
+    <div class="tab" data-tab="stages">
+      <p class="hint">
+        Stages run from index 0 (Cured) through the final stage. Mark a stage <em>Cured</em> to indicate
+        the character recovers when reaching it. Effects use Foundry Active Effect attribute key paths
+        (e.g. <code>system.bonuses.attack.overall</code>).
+      </p>
+
+      <div class="stage-list">
+        {{#each stages}}
+        <div class="stage-entry" data-index="{{index}}">
+
+          <div class="stage-header">
+            <div class="stage-reorder">
+              <button type="button" class="move-stage-up" data-index="{{index}}" title="Move Up">▲</button>
+              <button type="button" class="move-stage-down" data-index="{{index}}" title="Move Down">▼</button>
+            </div>
+
+            <span class="stage-index-badge">{{index}}</span>
+
+            <input type="hidden" name="system.stages.{{index}}.key" value="{{key}}" />
+            <input type="text" name="system.stages.{{index}}.label" value="{{label}}" placeholder="Stage Label" class="stage-label-input" />
+
+            <div class="stage-flags">
+              <label title="This stage represents the incubation period — uses a Saving Throw, not an Endurance check. Arriving here from a later stage cures the disease.">
+                <input type="checkbox" name="system.stages.{{index}}.isIncubation" {{#if isIncubation}}checked{{/if}} />
+                Incubation
+              </label>
+              <label title="This is the worst possible stage">
+                <input type="checkbox" name="system.stages.{{index}}.isFinal" {{#if isFinal}}checked{{/if}} />
+                Final
+              </label>
+            </div>
+
+            <button type="button" class="remove-stage-btn" data-index="{{index}}" title="Delete Stage">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+
+          {{!-- Stage description --}}
+          <div class="stage-description">
+            <label>Stage Description:</label>
+            <textarea name="system.stages.{{index}}.description" rows="2" placeholder="What happens at this stage?">{{description}}</textarea>
+          </div>
+
+          {{!-- Active Effects for this stage --}}
+          {{!-- Status / Condition picker --}}
+          <div class="stage-statuses">
+            <div class="stage-statuses-header">
+              <span><i class="fas fa-skull-crossbones"></i> Token Status Conditions</span>
+            </div>
+            <div class="status-checkbox-grid">
+              {{#each statusChoices}}
+              <label class="status-choice" title="{{label}}">
+                <input type="checkbox" class="status-checkbox" value="{{id}}" {{#if checked}}checked{{/if}} />
+                <img src="{{img}}" alt="{{label}}" />
+                <span>{{label}}</span>
+              </label>
+              {{/each}}
+            </div>
+          </div>
+
+          <div class="stage-effects">
+            <div class="stage-effects-header">
+              <span><i class="fas fa-magic"></i> Attribute Effects</span>
+              <button type="button" class="add-effect-btn" data-stage-index="{{index}}">
+                <i class="fas fa-plus"></i> Add Effect
+              </button>
+            </div>
+
+            {{#if effects.length}}
+            <table class="effects-table">
+              <thead>
+                <tr>
+                  <th>Label</th>
+                  <th>Attribute Key</th>
+                  <th>Mode</th>
+                  <th>Value</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {{#each effects}}
+                <tr>
+                  <td>
+                    <input type="text" name="system.stages.{{stageIndex}}.effects.{{effectIndex}}.label"
+                           value="{{label}}" placeholder="Label" />
+                  </td>
+                  <td>
+                    <input type="text" name="system.stages.{{stageIndex}}.effects.{{effectIndex}}.key"
+                           value="{{key}}" placeholder="system.bonuses.attack.overall" class="effect-key-input" />
+                  </td>
+                  <td>
+                    <select name="system.stages.{{stageIndex}}.effects.{{effectIndex}}.mode">
+                      {{#each ../effectModeChoices}}
+                      <option value="{{value}}" {{#if (dt_eq value ../mode)}}selected{{/if}}>{{label}}</option>
+                      {{/each}}
+                    </select>
+                  </td>
+                  <td>
+                    <input type="text" name="system.stages.{{stageIndex}}.effects.{{effectIndex}}.value"
+                           value="{{value}}" placeholder="0" class="effect-value-input" />
+                  </td>
+                  <td>
+                    <button type="button" class="remove-effect-btn"
+                            data-stage-index="{{stageIndex}}" data-effect-index="{{effectIndex}}"
+                            title="Remove Effect">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </td>
+                </tr>
+                {{/each}}
+              </tbody>
+            </table>
+            {{else}}
+            <p class="no-effects"><em>No effects — this stage has no automatic mechanical changes.</em></p>
+            {{/if}}
+          </div>
+
+        </div>{{!-- .stage-entry --}}
+        {{/each}}
+      </div>
+
+      <div class="add-stage-wrap">
+        <button type="button" class="add-stage-btn">
+          <i class="fas fa-plus"></i> Add Stage
+        </button>
+        <span class="hint">New stage is inserted before the last (Final) stage.</span>
+      </div>
+    </div>
+
+    {{!-- ── DESCRIPTION TAB ─────────────────────────────────────────────────────────── --}}
+    <div class="tab" data-tab="description">
+      <div class="form-group stacked">
+        <label>Full Description</label>
+        {{editor system.description target="system.description" button=true editable=isGM}}
+      </div>
+    </div>
+
+    {{!-- ── SETTINGS TAB ─────────────────────────────────────────────────────────────── --}}
+    <div class="tab" data-tab="settings">
+
+      <div class="form-group">
+        <label>Incubation Save DC</label>
+        <input type="number" name="system.incubationDC" value="{{system.incubationDC}}" min="1" />
+        <p class="hint">DC for the Saving Throw made during incubation. Standard saves are DC 10.</p>
+      </div>
+
+      <div class="form-group">
+        <label>Default Incubation Timing</label>
+        <select name="system.incubationTiming">
+          {{#each incubationTimingChoices}}
+          <option value="{{value}}" {{#if (dt_eq value ../system.incubationTiming)}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+        <p class="hint">
+          When the incubation Saving Throw is made by default. The GM can override this when adding a disease to a character.
+          Progression checks (all non-incubation stages) always occur at Extended Rest.
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label>Automate Rolls</label>
+        <input type="checkbox" name="system.automateCheck" {{#if system.automateCheck}}checked{{/if}} />
+        <p class="hint">
+          If checked, both the incubation Saving Throw and progression Endurance checks are rolled automatically.
+          Otherwise the GM is prompted to enter or roll the result manually.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+</form>

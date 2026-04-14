@@ -1,0 +1,89 @@
+<div class="disease-tracker-panel">
+  <div class="disease-panel-header">
+    <span class="disease-panel-title"><i class="fas fa-biohazard"></i> Active Diseases</span>
+    {{#if isGM}}
+    <button type="button" class="disease-add-btn">
+      <i class="fas fa-plus"></i> Add Disease
+    </button>
+    {{/if}}
+    {{#if diseases.length}}
+    <button type="button" class="disease-check-all-btn" title="Trigger checks for all diseases">
+      <i class="fas fa-dice-d20"></i> Check All
+    </button>
+    {{/if}}
+  </div>
+
+  {{#if diseases.length}}
+  <div class="disease-list">
+    {{#each diseases}}
+    <div class="disease-entry" data-disease-id="{{id}}">
+
+      <div class="disease-entry-header">
+        <img class="disease-icon" src="{{img}}" alt="{{name}}" />
+        <span class="disease-name">{{name}}</span>
+        <span class="disease-stage-badge {{#if currentStage.isIncubation}}badge-incubation{{else}}{{#if currentStage.isFinal}}badge-final{{else}}badge-stage{{/if}}{{/if}}">
+          {{currentStage.label}}
+        </span>
+
+        <div class="disease-controls">
+          {{#if canCheck}}
+            {{#if currentStage.isIncubation}}
+            <button type="button" class="disease-check-btn" data-disease-id="{{id}}" title="Incubation Saving Throw">
+              <i class="fas fa-shield-alt"></i>
+            </button>
+            {{else}}
+            <button type="button" class="disease-check-btn" data-disease-id="{{id}}" title="Endurance Check">
+              <i class="fas fa-dice-d20"></i>
+            </button>
+            {{/if}}
+          {{/if}}
+          {{#if ../isGM}}
+          <button type="button" class="disease-improve-btn" data-disease-id="{{id}}" title="Improve (toward cured)" {{#unless canImprove}}disabled{{/unless}}>
+            <i class="fas fa-arrow-up"></i>
+          </button>
+          <button type="button" class="disease-worsen-btn" data-disease-id="{{id}}" title="Worsen (toward final)" {{#unless canWorsen}}disabled{{/unless}}>
+            <i class="fas fa-arrow-down"></i>
+          </button>
+          <button type="button" class="disease-remove-btn" data-disease-id="{{id}}" title="Remove Disease">
+            <i class="fas fa-times"></i>
+          </button>
+          {{/if}}
+        </div>
+      </div>
+
+      {{#if currentStage.description}}
+      <div class="disease-stage-desc">{{{currentStage.description}}}</div>
+      {{/if}}
+
+      <div class="disease-meta">
+        {{#if currentStage.isIncubation}}
+        <span title="Incubation Save DC"><i class="fas fa-shield-alt"></i> Save DC: <strong>{{incubationDC}}</strong></span>
+        <span title="When the incubation saving throw occurs">⏱ {{incubationTiming}}</span>
+        {{else}}
+        <span title="Improve DC">↑ Improve: <strong>{{improveDC}}</strong></span>
+        <span title="Maintain DC">= Maintain: <strong>{{maintainDC}}</strong></span>
+        <span title="Progression checks always occur at Extended Rest">⏱ Extended Rest</span>
+        {{/if}}
+      </div>
+
+      {{#if ../isGM}}
+      <div class="disease-stage-override">
+        <label>Stage:</label>
+        <select class="disease-stage-select" data-disease-id="{{id}}">
+          {{#each stageOptions}}
+          <option value="{{index}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+      {{/if}}
+
+    </div>
+    {{/each}}
+  </div>
+  {{else}}
+  <div class="disease-empty">
+    <em>No active diseases.</em>
+    {{#if isGM}}<br><small>Click <strong>Add Disease</strong> to apply one from the compendium.</small>{{/if}}
+  </div>
+  {{/if}}
+</div>

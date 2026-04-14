@@ -1,0 +1,11 @@
+# LevelDB runtime files (compendium lock/log — not needed in source)
+packs/*/LOCK
+packs/*/LOG
+packs/*/LOG.old
+packs/*/*.log
+packs/*/MANIFEST-*
+packs/*/CURRENT
+
+# Keep the actual data files
+!packs/*/*.ldb
+!packs/*/.gitkeep

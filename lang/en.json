@@ -1,0 +1,30 @@
+{
+  "TYPES": {
+    "Item": {
+      "dnd4e-disease-tracker": {
+        "disease": "Disease"
+      }
+    }
+  },
+  "DT4E.ModuleTitle":            "D&D 4e Disease Tracker",
+  "DT4E.ActiveDiseases":         "Active Diseases",
+  "DT4E.AddDisease":             "Add Disease",
+  "DT4E.RemoveDisease":          "Remove Disease",
+  "DT4E.CheckAll":               "Check All",
+  "DT4E.EnduranceCheck":         "Endurance Check",
+  "DT4E.NoActiveDiseases":       "No active diseases.",
+  "DT4E.ImproveStage":           "Improve (toward cured)",
+  "DT4E.WorsenStage":            "Worsen (toward final)",
+  "DT4E.StageOverride":          "Stage Override",
+  "DT4E.ImproveDC":              "Improve DC",
+  "DT4E.MaintainDC":             "Maintain DC",
+  "DT4E.CheckTiming":            "Check Timing",
+  "DT4E.CheckTiming.Encounter":  "End of Combat",
+  "DT4E.CheckTiming.Rest":       "Extended Rest",
+  "DT4E.CheckTiming.Both":       "Both",
+  "DT4E.AutomateCheck":          "Automate Endurance Checks",
+  "DT4E.Settings.CheckMode":     "Default Endurance Check Mode",
+  "DT4E.Settings.CheckModeHint": "Whether disease endurance checks are automated (auto-roll) or just reminders shown to the GM.",
+  "DT4E.Settings.Remind":        "Remind Only",
+  "DT4E.Settings.Automate":      "Automate Rolls"
+}
